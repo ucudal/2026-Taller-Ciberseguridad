@@ -1,0 +1,38 @@
+@startuml "Fases de Ejecución de NMAP"
+skinparam rectangle {
+  BackgroundColor #E8F0FE
+  BorderColor #1976D2
+  FontName Arial
+  FontSize 11
+  FontColor #0D47A1
+}
+skinparam arrow {
+  Color #1976D2
+  Thickness 1.5
+}
+
+' Fila 1 (Izquierda a Derecha)
+rectangle "1. *Script antes del escaneo" as F0
+rectangle "2. Enumeración de Objetivos" as F1
+rectangle "3. Descubrimiento de Hosts" as F2
+rectangle "4. Resolución Inversa DNS" as F3
+rectangle "5. Escaneo de Puertos" as F4
+
+
+' Fila 2 (Derecha a Izquierda)
+rectangle "6. Detección de Versiones" as F5
+rectangle "7. Detección de SO" as F6
+rectangle "8. Traceroute" as F7
+rectangle "9. Script Scanning (NSE)" as F8
+rectangle "10. Formateo de Salida" as F9
+
+F0 -right-> F1
+F1 -right-> F2
+F2 -down-> F3
+F3 -left-> F4
+F4 -left-> F5
+F5 -left-> F6
+F6 -down-> F7
+F7 -right-> F8
+F8 -right-> F9
+@enduml
